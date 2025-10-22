@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Logistic Regression Solver</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Logistic Regression Solver</h1>
+
+      <section class="controls">
+        <label>Upload CSV (x,y[,label])
+          <input id="csvFile" type="file" accept="text/csv" />
+        </label>
+
+        <div class="params">
+          <label>Learning rate
+            <input id="lr" type="number" step="0.0001" value="0.1" />
+          </label>
+          <label>Epochs
+            <input id="epochs" type="number" value="200" />
+          </label>
+          <label>Output every k epochs
+            <input id="outEvery" type="number" value="0" min="0" />
+          </label>
+          <button id="runGD">Run Gradient Descent</button>
+          <button id="reset">Reset</button>
+        </div>
+      </section>
+
+      <section class="data-input">
+        <h3>Paste CSV</h3>
+        <p>Paste a CSV with either 1 feature + label <code>feature,label</code> (e.g. <code>3.3,1</code>) or 2 features + label <code>f1,f2,label</code> (e.g. <code>3.3,1.2,1</code>). Click <strong>Load CSV</strong>.</p>
+        <textarea id="csvText" rows="8" style="width:100%;font-family:monospace" placeholder="feature,label\n3.3,1\n2.5,0\n\n-- OR --\nf1,f2,label\n3.3,1.2,1\n0.2,0.5,0"></textarea>
+        <div style="margin-top:8px">
+          <button id="loadCsvText">Load CSV</button>
+        </div>
+      </section>
+
+      <section class="logs">
+        <h2>Training</h2>
+        <div id="lossLog">No training yet.</div>
+        <div class="params-output">
+          <h3>Parameters CSV</h3>
+          <pre id="paramCsv">(parameters will appear here after training)</pre>
+          <div style="margin-top:8px">
+            <button id="copyParams">Copy CSV</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="extras">
+        <h2>Extras</h2>
+        <p>Sample CSV: <a href="sample.csv">download</a></p>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
